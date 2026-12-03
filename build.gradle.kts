@@ -1,6 +1,6 @@
 plugins {
     id("maven-publish")
-    id("me.modmuss50.mod-publish-plugin") version "1.1.0"
+    id("me.modmuss50.mod-publish-plugin")
     id("dev.kikugie.loom-back-compat")
 }
 
@@ -33,8 +33,8 @@ version = "${property("mod_version")}+${sc.current.version}"
 base.archivesName = "malilib-api"
 
 repositories {
-    fun maven(_name: String, url: String) {
-        maven(url) { name = _name }
+    fun maven(theName: String, url: String) {
+        maven(url) { name = theName }
     }
     maven("Terraformers", "https://maven.terraformersmc.com/releases/")
     maven("masa", "https://masa.dy.fi/maven/")
@@ -71,7 +71,7 @@ dependencies {
 loom {
     fabricModJsonPath.set(rootProject.file("src/main/resources/fabric.mod.json"))
     runConfigs.configureEach {
-        ideConfigGenerated(false)
+        generateRunConfig.set(false)
 //        runDir("../../run")
     }
     decompilerOptions.named("vineflower") {
@@ -80,8 +80,8 @@ loom {
     runs {
         register("testmodClient") {
             client()
-            configName = "Testmod Client"
-            source(testmod)
+            displayName.set("Testmod Client")
+            sourceSet.set(testmod.name)
         }
     }
     mods {
@@ -107,22 +107,24 @@ java {
     targetCompatibility = requiredJava
 }
 
+val versionRange: Pair<String, String> = when (sc.current.version) {
+    "1.15.2"  -> "1.14"   to "1.15.2"
+    "1.16.5"  -> "1.16"   to "1.16.5"
+    "1.17.1"  -> "1.17"   to "1.17.1"
+    "1.19.4"  -> "1.18"   to "1.19.4"
+    "1.20.1"  -> "1.20"   to "1.20.1"
+    "1.20.4"  -> "1.20.3" to "1.20.4"
+    "1.21"    -> "1.21"   to "1.21.1"
+    "1.21.5"  -> "1.21.2" to "1.21.5"
+    "1.21.8"  -> "1.21.6" to "1.21.8"
+    "1.21.10" -> "1.21.9" to "1.21.10"
+    "26.1"    -> "26.1"   to "26.1.2"
+    else -> sc.current.version to sc.current.version
+}
+
 tasks {
     processResources {
-        val versions = when (sc.current.version) {
-            "1.15.2" -> ">=1.14 <=1.15.2"
-            "1.16.5" -> ">=1.16 <=1.16.5"
-            "1.17.1" -> ">=1.17 <=1.17.1"
-            "1.19.4" -> ">=1.18 <=1.19.4"
-            "1.20.1" -> ">=1.20 <=1.20.1"
-            "1.20.4" -> ">=1.20.3 <=1.20.4"
-            "1.21" -> ">=1.21 <=1.21.1"
-            "1.21.5" -> ">=1.21.2 <=1.21.5"
-            "1.21.8" -> ">=1.21.6 <=1.21.8"
-            "1.21.10" -> ">=1.21.9 <=1.21.10"
-            "26.1" -> "~26.1"
-            else -> sc.current.version
-        }
+        val versions = ">=${versionRange.first} <=${versionRange.second}"
         val projectVersion = project.version.toString()
         val loaderVersion = prop("loader_version")
 
@@ -154,6 +156,10 @@ tasks {
         from(loomx.modJar.flatMap { it.archiveFile }, loomx.modSourcesJar.flatMap { it.archiveFile })
         into(rootProject.layout.buildDirectory.file("libs/${project.property("mod_version")}"))
     }
+
+    withType<JavaCompile>().configureEach {
+        options.compilerArgs.addAll(listOf("-Xlint:-options", "-Xlint:-unchecked"))
+    }
 }
 
 stonecutter {
@@ -176,21 +182,6 @@ publishMods {
     file.set(loomx.modJar.get().archiveFile)
     modLoaders.add("fabric")
 
-    val (startV, endV) = when (sc.current.version) {
-        "1.15.2" -> "1.14" to "1.15.2"
-        "1.16.5" -> "1.16" to "1.16.5"
-        "1.17.1" -> "1.17" to "1.17.1"
-        "1.19.4" -> "1.18" to "1.19.4"
-        "1.20.1" -> "1.20" to "1.20.1"
-        "1.20.4" -> "1.20.3" to "1.20.4"
-        "1.21" -> "1.21" to "1.21.1"
-        "1.21.5" -> "1.21.2" to "1.21.5"
-        "1.21.8" -> "1.21.6" to "1.21.8"
-        "1.21.10" -> "1.21.9" to "1.21.10"
-        "26.1" -> "26.1" to "26.1.2"
-        else -> sc.current.version to null
-    }
-
     if (releaseGithub) {
         github {
             accessToken = providers.environmentVariable("GITHUB_TOKEN")
@@ -205,22 +196,17 @@ publishMods {
         curseforge {
             accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
             projectId = "1471872"
-
             type = STABLE
 
-            if (endV != null) {
-                minecraftVersionRange {
-                    start = startV
-                    end = endV
-                }
-            } else {
-                minecraftVersions.add(startV)
+            minecraftVersionRange {
+                start = versionRange.first
+                end = versionRange.second
             }
 
             javaVersions.add(requiredJava)
 
-            clientRequired = true
-            serverRequired = false
+            client = true
+            server = false
 
             requires("malilib")
 
@@ -234,16 +220,12 @@ publishMods {
             projectId = "Qppvg0Y6"
             type = STABLE
 
-            if (endV != null) {
-                minecraftVersionRange {
-                    start = startV
-                    end = endV
-
-                    includeSnapshots = true
-                }
-            } else {
-                minecraftVersions.add(startV)
+            minecraftVersionRange {
+                start = versionRange.first
+                end = versionRange.second
             }
+
+            environment.set(CLIENT_ONLY)
 
             requires("malilib")
         }
@@ -263,14 +245,12 @@ publishing {
     repositories {
         if (releaseMaven) {
             mavenLocal()
-            val repsyUser = requireEnv("REPSY_USERNAME")
-            val repsyToken = requireEnv("REPSY_TOKEN")
             maven {
                 name = "repsy"
                 url = uri("https://repo.repsy.io/kr1v/maven/")
                 credentials {
-                    username = repsyUser
-                    password = repsyToken
+                    username = requireEnv("REPSY_USERNAME")
+                    password = requireEnv("REPSY_TOKEN")
                 }
             }
         }

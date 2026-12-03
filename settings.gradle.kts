@@ -14,8 +14,8 @@ pluginManagement {
 }
 
 plugins {
-    id("dev.kikugie.stonecutter") version "0.10-alpha.11"
-    id("dev.kikugie.loom-back-compat") version "0.4.2"
+    id("dev.kikugie.stonecutter") version "0.10.1"
+    id("dev.kikugie.loom-back-compat") version "0.4.3"
 }
 
 stonecutter {

@@ -2,8 +2,8 @@
 
 ### Users
 
-Fix crash that would sometimes happen relating to list configs
+Nothing new for users
 
 ### Mod developers
 
-Nothing new for developers
+Many buildscript updates
