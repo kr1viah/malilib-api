@@ -5,8 +5,8 @@ import com.google.gson.JsonObject;
 import fi.dy.masa.malilib.config.ConfigUtils;
 import fi.dy.masa.malilib.config.IConfigHandler;
 //? if <=1.21.11 {
-//import fi.dy.masa.malilib.util.JsonUtils;
-//? } else
+/*import fi.dy.masa.malilib.util.JsonUtils;
+*///? } else
 import fi.dy.masa.malilib.util.data.json.JsonUtils;
 import net.minecraft.client.Minecraft;
 

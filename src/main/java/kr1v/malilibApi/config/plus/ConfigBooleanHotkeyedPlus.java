@@ -7,6 +7,7 @@ import fi.dy.masa.malilib.hotkeys.KeyAction;
 import fi.dy.masa.malilib.hotkeys.KeybindSettings;
 import fi.dy.masa.malilib.interfaces.IValueChangeCallback;
 import kr1v.malilibApi.InternalMalilibApi;
+import kr1v.malilibApi.util.KeybindUtils;
 
 public class ConfigBooleanHotkeyedPlus extends ConfigBooleanHotkeyed implements Plus<ConfigBoolean, ConfigBooleanHotkeyedPlus, Boolean> {
 	public ConfigBooleanHotkeyedPlus(String name) {
@@ -18,15 +19,15 @@ public class ConfigBooleanHotkeyedPlus extends ConfigBooleanHotkeyed implements 
 	}
 
 	public ConfigBooleanHotkeyedPlus(String name, boolean defaultValue, String defaultHotkey) {
-		this(name, defaultValue, defaultHotkey.replaceAll("\\s+", ""), "");
+		this(name, defaultValue, KeybindUtils.normalise(defaultHotkey), "");
 	}
 
 	public ConfigBooleanHotkeyedPlus(String name, boolean defaultValue, String defaultHotkey, String comment) {
-		super(name, defaultValue, defaultHotkey.replaceAll("\\s+", ""), comment);
+		super(name, defaultValue, KeybindUtils.normalise(defaultHotkey), comment);
 	}
 
 	public ConfigBooleanHotkeyedPlus(String name, boolean defaultValue, String defaultHotkey, String comment, String prettyName, String translatedName) {
-		super(name, defaultValue, defaultHotkey.replaceAll("\\s+", ""), comment, prettyName/*? if >=1.21 {*/, translatedName/*? }*/);
+		super(name, defaultValue, KeybindUtils.normalise(defaultHotkey), comment, prettyName/*? if >=1.21 {*/, translatedName/*? }*/);
 	}
 
 	public ConfigBooleanHotkeyedPlus setSettings(KeybindSettings settings) {

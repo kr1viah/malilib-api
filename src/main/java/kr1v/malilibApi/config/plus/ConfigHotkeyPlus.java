@@ -4,6 +4,7 @@ import fi.dy.masa.malilib.config.options.ConfigHotkey;
 import fi.dy.masa.malilib.hotkeys.IHotkeyCallback;
 import fi.dy.masa.malilib.hotkeys.KeyAction;
 import fi.dy.masa.malilib.hotkeys.KeybindSettings;
+import kr1v.malilibApi.util.KeybindUtils;
 
 public class ConfigHotkeyPlus extends ConfigHotkey implements Plus<ConfigHotkey, ConfigHotkeyPlus, String> {
 	public ConfigHotkeyPlus(String name) {
@@ -11,19 +12,19 @@ public class ConfigHotkeyPlus extends ConfigHotkey implements Plus<ConfigHotkey,
 	}
 
 	public ConfigHotkeyPlus(String name, String defaultStorageString) {
-		this(name, defaultStorageString.replaceAll("\\s+", ""), "");
+		this(name, KeybindUtils.normalise(defaultStorageString), "");
 	}
 
 	public ConfigHotkeyPlus(String name, String defaultStorageString, String comment) {
-		this(name, defaultStorageString.replaceAll("\\s+", ""), comment, name);
+		this(name, KeybindUtils.normalise(defaultStorageString), comment, name);
 	}
 
 	public ConfigHotkeyPlus(String name, String defaultStorageString, String comment, String prettyName) {
-		this(name, defaultStorageString.replaceAll("\\s+", ""), comment, prettyName, name);
+		this(name, KeybindUtils.normalise(defaultStorageString), comment, prettyName, name);
 	}
 
 	public ConfigHotkeyPlus(String name, String defaultStorageString, String comment, String prettyName, String translatedName) {
-		super(name, defaultStorageString.replaceAll("\\s+", ""), comment, prettyName/*? if >=1.21 {*/, translatedName/*? }*/);
+		super(name, KeybindUtils.normalise(defaultStorageString), comment, prettyName/*? if >=1.21 {*/, translatedName/*? }*/);
 	}
 
 	public ConfigHotkeyPlus setSettings(KeybindSettings settings) {

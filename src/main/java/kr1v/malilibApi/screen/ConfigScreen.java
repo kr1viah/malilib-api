@@ -15,7 +15,6 @@ import kr1v.malilibApi.mixin.accessor.WidgetListConfigOptionsBaseAccessor;
 import kr1v.malilibApi.util.ConfigUtils;
 //? >=1.20
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import org.jetbrains.annotations.NotNull;
 
@@ -114,13 +113,13 @@ public class ConfigScreen extends GuiConfigsBase {
 		//~ if >1.21.11 'render' -> 'extract'
 		if (this.minecraft != null && this.minecraft.level == null) this.extractPanorama(gui, partialTicks);
 		//? } else {
-		//if (this.minecraft != null && this.minecraft.level == null) this.renderDirtBackground(gui);
-		//? }
+		/*if (this.minecraft != null && this.minecraft.level == null) this.renderDirtBackground(gui);
+		*///? }
 		//? if =1.21 {
-		//this.renderBlurredBackground(partialTicks);
-		 //? } else if =1.21.5 {
-		//this.renderBlurredBackground();
-		//? } else if >=1.21.8 {
+		/*this.renderBlurredBackground(partialTicks);
+		 *///? } else if =1.21.5 {
+		/*this.renderBlurredBackground();
+		*///? } else if >=1.21.8 {
 		//~ if >1.21.11 'render' -> 'extract'
 		this.extractBlurredBackground(gui);
 		 //? }
@@ -173,8 +172,8 @@ public class ConfigScreen extends GuiConfigsBase {
 					//? if >=1.21.11 {
 					return entry.modName();
 					 //? } else {
-					//return entry.getModName();
-					//? }
+					/*return entry.getModName();
+					*///? }
 				}
 			};
 

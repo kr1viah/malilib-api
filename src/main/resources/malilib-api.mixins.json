@@ -9,6 +9,7 @@
     "accessor.WidgetConfigOptionBaseAccessor",
     "malilib.ButtonGenericMixin",
     "malilib.InputEventHandlerMixin",
+    "malilib.KeybindMultiMixin",
     "malilib.WidgetConfigOptionMixin",
     "malilib.WidgetSliderMixin"
   ],
