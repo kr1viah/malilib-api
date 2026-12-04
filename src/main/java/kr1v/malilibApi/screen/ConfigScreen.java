@@ -32,7 +32,7 @@ public class ConfigScreen extends GuiConfigsBase {
 		super(10, 50, modId, parent, titleKey);
 		//? if <1.21.11 {
 		/*if (this.minecraft == null) {
-			this.minecraft = Minecraft.getInstance();
+			this.minecraft = net.minecraft.client.Minecraft.getInstance();
 		}
 		*///? }
 	}
