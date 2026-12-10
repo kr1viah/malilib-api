@@ -1,20 +1,25 @@
 package kr1v.malilibApi.widget;
 
+//~ if >=26.4 'IButtonActionListener' -> 'IButtonActionHandler' as _
+
 import fi.dy.masa.malilib.config.*;
 import fi.dy.masa.malilib.config.gui.*;
 import fi.dy.masa.malilib.gui.GuiConfigsBase;
 import fi.dy.masa.malilib.gui.GuiTextFieldGeneric;
-import fi.dy.masa.malilib.gui.MaLiLibIcons;
 import fi.dy.masa.malilib.gui.button.*;
 import fi.dy.masa.malilib.gui.interfaces.*;
 import fi.dy.masa.malilib.gui.widgets.*;
 import fi.dy.masa.malilib.hotkeys.IHotkey;
 import fi.dy.masa.malilib.hotkeys.IKeybind;
-import kr1v.malilibApi.InternalMalilibApi;
 import kr1v.malilibApi.config._new.ConfigPair;
+
+//? <=1.17.1 {
+/*import fi.dy.masa.malilib.gui.MaLiLibIcons;
+import kr1v.malilibApi.InternalMalilibApi;
 import kr1v.malilibApi.interfaces.IButtonBasedResettableWidgetSupplier;
 import kr1v.malilibApi.interfaces.IWidgetResettableSupplier;
 import kr1v.malilibApi.interfaces.IWidgetSupplier;
+*///? }
 
 import java.util.ArrayList;
 import java.util.List;
@@ -233,18 +238,30 @@ public class WidgetPair extends WidgetContainer {
 		public WidgetPair getEnclosing() { return WidgetPair.this; }
 	}
 
-	public static class MultipleReset implements IButtonActionListener {
-		private final List<IButtonActionListener> list = new ArrayList<>();
+	public static class MultipleReset implements IButtonActionHandler {
+		private final List<IButtonActionHandler> list = new ArrayList<>();
 
-		public void add(IButtonActionListener configOptionListenerResetConfig) {
+		public void add(IButtonActionHandler configOptionListenerResetConfig) {
 			list.add(configOptionListenerResetConfig);
 		}
 
-		@Override
+		//? if <26.4 {
+		/*@Override
 		public void actionPerformedWithButton(ButtonBase button, int mouseButton) {
-			for (IButtonActionListener configOptionListenerResetConfig : list) {
+			for (IButtonActionHandler configOptionListenerResetConfig : list) {
 				configOptionListenerResetConfig.actionPerformedWithButton(button, mouseButton);
 			}
 		}
+		*///? } else {
+		@Override
+		public boolean handleAction(ButtonBase button, int mouseButton) {
+			boolean ret = false;
+			for (IButtonActionHandler configOptionListenerResetConfig : list) {
+				ret |= configOptionListenerResetConfig.handleAction(button, mouseButton);
+			}
+			return ret;
+		}
+
+		//? }
 	}
 }

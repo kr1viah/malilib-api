@@ -1,17 +1,20 @@
 package kr1v.malilibApi.screen;
 
+//~ if >=26.4 'IButtonActionListener' -> 'IButtonActionHandler' as _
+
 import fi.dy.masa.malilib.config.IConfigBase;
 import fi.dy.masa.malilib.gui.GuiBase;
 import fi.dy.masa.malilib.gui.GuiConfigsBase;
 import fi.dy.masa.malilib.gui.MaLiLibIcons;
 import fi.dy.masa.malilib.gui.button.ButtonBase;
 import fi.dy.masa.malilib.gui.button.ButtonGeneric;
-import fi.dy.masa.malilib.gui.button.IButtonActionListener;
+import fi.dy.masa.malilib.gui.button.IButtonActionHandler;
 import fi.dy.masa.malilib.gui.interfaces.IConfigGui;
 import fi.dy.masa.malilib.gui.interfaces.IGuiIcon;
 import fi.dy.masa.malilib.gui.widgets.WidgetConfigOption;
 import fi.dy.masa.malilib.gui.widgets.WidgetListConfigOptions;
-import fi.dy.masa.malilib.render.RenderUtils;
+//? <26.4
+//import fi.dy.masa.malilib.render.RenderUtils;
 import fi.dy.masa.malilib.util.GuiUtils;
 import fi.dy.masa.malilib.util.StringUtils;
 import kr1v.malilibApi.config._new.ConfigList;
@@ -116,12 +119,12 @@ public class ConfigListScreen extends GuiConfigsBase {
 	*///? } else {
 	@Override
 	//~ if >1.21.11 'render' -> 'extractRenderState' as render
-	public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTicks) {
+	public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor gui/*? if <26.4 {*//*, int mouseX, int mouseY, float partialTicks*//*? }*/) {
 		if (this.customParent != null) {
-			this.customParent.extractRenderState(gui, mouseX, mouseY, partialTicks);
+			this.customParent.extractRenderState(gui/*? if <26.4 {*//*, mouseX, mouseY, partialTicks*//*? }*/);
 		}
 
-		super.extractRenderState(gui, mouseX, mouseY, partialTicks);
+		super.extractRenderState(gui/*? if <26.4 {*//*, mouseX, mouseY, partialTicks*//*? }*/);
 	}
 	//~ !render
 	//? }
@@ -134,8 +137,11 @@ public class ConfigListScreen extends GuiConfigsBase {
 	}
 	*///? } else {
 	@Override
-	protected void drawScreenBackground(/*? if >=1.21.11 {*/fi.dy.masa.malilib.render.GuiContext/*? } else {*//*net.minecraft.client.gui.GuiGraphicsExtractor*//*? }*/ drawContext, int mouseX, int mouseY) {
-		RenderUtils.drawOutlinedBox(/*? if >=1.21.8 {*/drawContext, /*? }*/this.dialogLeft, this.dialogTop, this.dialogWidth, this.dialogHeight, 0xFF000000, COLOR_HORIZONTAL_BAR);
+	protected void drawScreenBackground(/*? if >=1.21.11 {*/fi.dy.masa.malilib.render.GuiContext/*? } else {*//*net.minecraft.client.gui.GuiGraphicsExtractor*//*? }*/ gui/*? if <26.4 {*//*, int mouseX, int mouseY*//*? }*/) {
+		//? if <26.4 {
+		/*RenderUtils.drawOutlinedBox(/^? if >=1.21.8 {^/gui, /^? }^/this.dialogLeft, this.dialogTop, this.dialogWidth, this.dialogHeight, 0xFF000000, COLOR_HORIZONTAL_BAR);
+		*///? } else
+		gui.drawOutlinedBox(this.dialogLeft, this.dialogTop, this.dialogWidth, this.dialogHeight, 0xFF000000, COLOR_HORIZONTAL_BAR);
 	}
 	//? }
 
@@ -154,8 +160,11 @@ public class ConfigListScreen extends GuiConfigsBase {
 	}
 	*///? } else {
 	@Override
-	protected void drawTitle(/*? if >=1.21.11 {*/fi.dy.masa.malilib.render.GuiContext/*? } else {*//*net.minecraft.client.gui.GuiGraphicsExtractor*//*? }*/ gui, int mouseX, int mouseY, float partialTicks) {
-		this.drawStringWithShadow(gui, this.title, this.dialogLeft + 10, this.dialogTop + 6, COLOR_WHITE);
+	protected void drawTitle(/*? if >=1.21.11 {*/fi.dy.masa.malilib.render.GuiContext/*? } else {*//*net.minecraft.client.gui.GuiGraphicsExtractor*//*? }*/ gui/*? if <26.4 {*//*, int mouseX, int mouseY, float partialTicks*//*? }*/) {
+		//? if <26.4 {
+		/*this.drawStringWithShadow(gui, this.title, this.dialogLeft + 10, this.dialogTop + 6, COLOR_WHITE);
+		*///? } else
+		gui.drawStringWithShadow(this.title, this.dialogLeft + 10, this.dialogTop + 6, COLOR_WHITE);
 	}
 	//? }
 
@@ -179,7 +188,7 @@ public class ConfigListScreen extends GuiConfigsBase {
 
 	@Override
 	protected WidgetListConfigOptions createListWidget(int listX, int listY) {
-		return new WidgetListConfigOptions(listX, listY, this.getBrowserWidth(), this.getBrowserHeight(), 204, 0.f, false, this) {
+		return new WidgetListConfigOptions(listX, listY, this.getBrowserWidth(), this.getBrowserHeight(), 204/*? if <26.4 {*//*, 0.f*//*? }*/, false, this) {
 			@Override
 			protected WidgetConfigOption createListEntryWidget(int x, int y, int listIndex, boolean isOdd, ConfigOptionWrapper wrapper) {
 				return new WidgetConfigOption(x, y, this.browserEntryWidth, this.browserEntryHeight,
@@ -219,7 +228,7 @@ public class ConfigListScreen extends GuiConfigsBase {
 		};
 	}
 
-	private class ListenerListActions implements IButtonActionListener {
+	private class ListenerListActions implements IButtonActionHandler {
 		private final ButtonType type;
 		private final WidgetConfigOption parent;
 
@@ -229,7 +238,8 @@ public class ConfigListScreen extends GuiConfigsBase {
 		}
 
 		@Override
-		public void actionPerformedWithButton(ButtonBase button, int mouseButton) {
+		//~ if >=26.4 'void actionPerformedWithButton' -> 'boolean handleAction'
+		public boolean handleAction(ButtonBase button, int mouseButton) {
 			List<? extends IConfigBase> list = config.getList();
 			final int size = list.size();
 			if (this.type == ButtonType.ADD) {
@@ -263,6 +273,8 @@ public class ConfigListScreen extends GuiConfigsBase {
 				}
 			}
 			initGui();
+			//? if >=26.4
+			return true;
 		}
 	}
 

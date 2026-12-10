@@ -4,7 +4,6 @@ import fi.dy.masa.malilib.config.IConfigBase;
 import kr1v.malilibApi.annotation.processor.ConfigProcessor;
 
 import java.lang.annotation.Annotation;
-import java.lang.reflect.InvocationTargetException;
 import java.util.List;
 
 public interface AnnotationHandler {

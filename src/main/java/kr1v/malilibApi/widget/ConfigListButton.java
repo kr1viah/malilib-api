@@ -54,9 +54,9 @@ public class ConfigListButton extends ButtonGeneric {
 	}
 	*///? } else {
 	@Override
-	public void render(fi.dy.masa.malilib.render.GuiContext ctx, int mouseX, int mouseY, boolean selected) {
+	public void render(fi.dy.masa.malilib.render.GuiContext ctx/*? if <26.4 {*//*, int mouseX, int mouseY*//*? }*/, boolean selected) {
 		setDisplay();
-		super.render(ctx, mouseX, mouseY, selected);
+		super.render(ctx/*? if <26.4 {*//*, mouseX, mouseY*//*? }*/, selected);
 	}
 	//? }
 

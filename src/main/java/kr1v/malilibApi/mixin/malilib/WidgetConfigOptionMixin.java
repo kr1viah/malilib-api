@@ -82,10 +82,11 @@ public abstract class WidgetConfigOptionMixin extends WidgetConfigOptionBase<Gui
 	private void preventRedraw(WidgetConfigOption instance, net.minecraft.client.gui.GuiGraphicsExtractor gui, int mouseX, int mouseY, Operation<Void> original) {
 	}
 	*///? } else if >1.21.11 {
-	@WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lfi/dy/masa/malilib/gui/widgets/WidgetConfigOption;drawSubWidgets(Lfi/dy/masa/malilib/render/GuiContext;II)V"))
-	private void preventRedraw(WidgetConfigOption instance, fi.dy.masa.malilib.render.GuiContext guiContext, int mouseX, int mouseY, Operation<Void> original) {
+	//~ if >=26.4 ';II)V' -> ';)V'
+	@WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lfi/dy/masa/malilib/gui/widgets/WidgetConfigOption;drawSubWidgets(Lfi/dy/masa/malilib/render/GuiContext;)V"))
+	private void preventRedraw(WidgetConfigOption instance, fi.dy.masa.malilib.render.GuiContext guiContext/*?if <26.4 {*//*, int mouseX, int mouseY*//*? }*/, Operation<Void> original) {
 		if (this.wrapper.getType() == GuiConfigsBase.ConfigOptionWrapper.Type.LABEL) {
-			original.call(instance, guiContext, mouseX, mouseY);
+			original.call(instance, guiContext/*? if <26.4 {*//*, mouseX, mouseY*//*? }*/);
 		}
 	}
 	//? }

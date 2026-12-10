@@ -3,7 +3,7 @@ plugins {
     id("me.modmuss50.mod-publish-plugin") version "2.2.1"
 }
 
-stonecutter active "26.3"
+stonecutter active "26.4"
 
 version = "${property("mod_version")}+${stonecutter.active?.version}"
 

@@ -13,7 +13,7 @@ import kr1v.malilibApi.InternalMalilibApi;
 import kr1v.malilibApi.ModRepresentation;
 import kr1v.malilibApi.mixin.accessor.WidgetListConfigOptionsBaseAccessor;
 import kr1v.malilibApi.util.ConfigUtils;
-//? >=1.20
+//? if >=1.20
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import org.jetbrains.annotations.NotNull;
@@ -67,6 +67,8 @@ public class ConfigScreen extends GuiConfigsBase {
 			InternalMalilibApi.setActiveTabFor(modId, this.tab);
 			reCreateListWidget(); // apply the new config width
 			initGui();
+			//? if >=26.4
+			return true;
 		});
 
 		return button.getWidth() + 2;
@@ -108,10 +110,10 @@ public class ConfigScreen extends GuiConfigsBase {
 	*///? } else {
 	@Override
 	//~ if >1.21.11 'render' -> 'extractRenderState'
-	public void extractRenderState(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTicks) {
+	public void extractRenderState(GuiGraphicsExtractor gui/*? if <26.4 {*//*, int mouseX, int mouseY, float partialTicks*//*? }*/) {
 		//? if >=1.20.5 {
 		//~ if >1.21.11 'render' -> 'extract'
-		if (this.minecraft != null && this.minecraft.level == null) this.extractPanorama(gui, partialTicks);
+		if (this.minecraft != null && this.minecraft.level == null) this.extractPanorama(gui/*? if <26.4 {*//*, partialTicks*//*? }*/);
 		//? } else {
 		/*if (this.minecraft != null && this.minecraft.level == null) this.renderDirtBackground(gui);
 		*///? }
@@ -126,7 +128,7 @@ public class ConfigScreen extends GuiConfigsBase {
 		InternalMalilibApi.setActiveTabFor(modId, this.tab);
 		InternalMalilibApi.setScrollValueFor(modId, this.tab, getListWidget().getScrollbar().getValue());
 		//~ if >1.21.11 'render' -> 'extractRenderState'
-		super.extractRenderState(gui, mouseX, mouseY, partialTicks);
+		super.extractRenderState(gui/*? if <26.4 {*//*, mouseX, mouseY, partialTicks*//*? }*/);
 	}
 	//? }
 

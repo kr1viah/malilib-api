@@ -1,16 +1,18 @@
 package kr1v.malilibApi.mixin;
 
 import fi.dy.masa.malilib.MaLiLibReference;
-import net.minecraft.SharedConstants;
+//~ if >=26.4 'SharedConstants' -> 'util.DevUtil'
+import net.minecraft.util.DevUtil;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(SharedConstants.class)
+//~ if >=26.4 'SharedConstants.class' -> 'DevUtil.class'
+@Mixin(DevUtil.class)
 public class SharedConstantsMixin {
-	//? >=1.21.11 {
+	//? if >=1.21.11 {
 	@Shadow
 	public static boolean IS_RUNNING_IN_IDE;
 
