@@ -6,4 +6,4 @@ Update to 26.4
 
 ### Mod developers
 
-Nothing new for mod developers
+You now no longer need the fallen breath maven declaration
