@@ -30,6 +30,7 @@ public class ConfigScreen extends GuiConfigsBase {
 
 	public ConfigScreen(String modId, String titleKey, Screen parent) {
 		super(10, 50, modId, parent, titleKey);
+		this.setParent(parent);
 		//? if <1.21.11 {
 		/*if (this.minecraft == null) {
 			this.minecraft = net.minecraft.client.Minecraft.getInstance();
