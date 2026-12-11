@@ -33,16 +33,47 @@ version = "${property("mod_version")}+${sc.current.version}"
 base.archivesName = "malilib-api"
 
 repositories {
-    fun maven(theName: String, url: String) {
-        maven(url) { name = theName }
+    fun maven(group: String, vararg sources: Pair<String, String>) {
+        val repos = sources.map { (theName, url) ->
+            maven(url) {
+                name = theName
+            }
+        }
+
+        exclusiveContent {
+            forRepositories(*repos.toTypedArray())
+            filter {
+                includeGroup(group)
+            }
+        }
     }
-    maven("Terraformers", "https://maven.terraformersmc.com/releases/")
-    maven("masa", "https://masa.dy.fi/maven/")
-    maven("sakura-ryoko", "https://masa.dy.fi/maven/sakura-ryoko")
-    maven("kr1v", "https://repo.repsy.io/kr1v/maven/")
-    maven("fallen breath", "https://maven.fallenbreath.me/releases")
-    maven("RelativityMC", "https://repo.codemc.io/repository/relativitymc/")
-    maven("Modrinth", "https://api.modrinth.com/maven")
+
+//    // this evil declaration lets gradle search for both in .../maven/sakura-ryoko and .../maven/ for dependencies
+//    exclusiveContent {
+//        forRepository {
+//            ivy("https://masa.dy.fi/maven/") {
+//                name = "masa"
+//
+//                patternLayout {
+//                    setM2compatible(true)
+//                    artifact(GRADLE_ARTIFACT_PATTERN)
+//                    artifact("sakura-ryoko/${GRADLE_ARTIFACT_PATTERN}")
+//                }
+//
+//                metadataSources {
+//                    artifact()
+//                }
+//            }
+//        }
+//
+//        filter {
+//            includeGroup("fi.dy.masa.malilib")
+//        }
+//    }
+
+    maven("fi.dy.masa.malilib", "masa" to "https://masa.dy.fi/maven/", "sakura-ryoko" to "https://masa.dy.fi/maven/sakura-ryoko")
+    maven("net.kr1v", "kr1v" to "https://repo.repsy.io/kr1v/maven/")
+    maven("maven.modrinth", "Modrinth" to "https://api.modrinth.com/maven")
     mavenLocal()
     mavenCentral()
 }
@@ -57,12 +88,12 @@ dependencies {
     loomx.applyMojangMappings()
     modImplementation("net.fabricmc:fabric-loader:${property("loader_version")}")
 
-    modNotTransitive("${property("malilib")}") {
+    modNotTransitive("fi.dy.masa.malilib:malilib-fabric-${property("malilib")}") {
         exclude(group = "io.github.prospector")
+        exclude(group = "me.fallenbreath")
     }
 
     modCompileOnly("maven.modrinth:modmenu:${property("modmenu_version")}")
-    implementation("com.google.code.gson:gson:${property("gson_version")}")
 
     include(implementation("net.kr1v:malilib-api-processor:1.0.0")!!)
     "testmodAnnotationProcessor"("net.kr1v:malilib-api-processor:1.0.0")
