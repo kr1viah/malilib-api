@@ -6,7 +6,9 @@ import kr1v.malilibApi.annotation.Config;
 import kr1v.malilibApi.annotation.Label;
 import kr1v.malilibApi.config._new.ConfigButton;
 //import kr1v.malilibApi.config._new.ConfigDropdown;
+import kr1v.malilibApi.config._new.ConfigList;
 import kr1v.malilibApi.config._new.ConfigObject;
+import kr1v.malilibApi.config._new.ConfigPair;
 import kr1v.malilibApi.config._new.boring.*;
 import kr1v.malilibApi.config._new.boring.ConfigFloat;
 import kr1v.malilibApi.config.custom.ArrayBackedCycleConfig;
@@ -22,6 +24,8 @@ public class MalilibConfigTest {
 	@Label("MaLiLib API")
 	public static final ConfigButton TEST_BUTTON = new ConfigButton("button", "button", () -> System.out.println("Hi!"));
 //	public static final ConfigDropdown<String> TEST_DROPDOWN = new ConfigDropdown<>("dropdown", ImmutableList.of("Wawa", "Wawa 2", "Wawa 3", "Wawa 4", "5", "6", "seven", "eight", "9 (nine)"), "Wawa", "", "dropdown", "dropdown");
+	public static final ConfigList<ConfigStringPlus> STRING_LIST = new ConfigList<>("custom_string_list", () -> new ConfigStringPlus(""));
+	public static final ConfigList<ConfigPair<ConfigStringPlus, ConfigStringPlus>> STRING_LIST_PAIR = new ConfigList<>("custom_pair_string_list", () -> new ConfigPair<>("", new ConfigStringPlus(""), new ConfigStringPlus("")));
 	public static class ObjectThing { public final ConfigString STRING = new ConfigStringPlus("String"); }
 	public static final ConfigObject<ObjectThing> TEST_OBJECT = new ConfigObject<>("object", new ObjectThing(), MOD_ID, "");
 	public static final ConfigBooleanPlus TEST_BOOLEAN_PLUS = new ConfigBooleanPlus("boolean_plus").setChangeCallback(b -> System.out.println(b.getBooleanValue()));

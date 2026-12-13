@@ -14,14 +14,16 @@ import kr1v.malilibApi.interfaces.IHotkeyContainer;
 import kr1v.malilibApi.interfaces.IKeybindContainer;
 import kr1v.malilibApi.interfaces.IVariableHotkeyContainer;
 import kr1v.malilibApi.widget.ConfigListButton;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Iterator;
 import java.util.List;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
-public class ConfigList<T extends IConfigBase & IConfigResettable> extends CustomConfigBase<ConfigList<T>, List<T>> implements IVariableHotkeyContainer {
+public class ConfigList<T extends IConfigBase & IConfigResettable> extends CustomConfigBase<ConfigList<T>, List<T>> implements IVariableHotkeyContainer, Iterable<T> {
 	private final Supplier<T> supplier;
 	private final String buttonDisplayName;
 	private final List<T> list;
@@ -226,5 +228,10 @@ public class ConfigList<T extends IConfigBase & IConfigResettable> extends Custo
 	public void set(List<T> value) {
 		this.list.clear();
 		this.list.addAll(value);
+	}
+
+	@Override
+	public @NotNull Iterator<T> iterator() {
+		return list.iterator();
 	}
 }

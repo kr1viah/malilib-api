@@ -63,6 +63,7 @@ public class ConfigListButton extends ButtonGeneric {
 	private void setDisplay() {
 		if (!this.list.getButtonDisplayName().isEmpty()) {
 			this.setDisplayString(this.list.getButtonDisplayName());
+			return;
 		}
 		String str = list.toString();
 		int len = 0;
