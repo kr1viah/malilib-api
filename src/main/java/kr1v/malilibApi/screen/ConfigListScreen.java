@@ -9,7 +9,6 @@ import fi.dy.masa.malilib.gui.MaLiLibIcons;
 import fi.dy.masa.malilib.gui.button.ButtonBase;
 import fi.dy.masa.malilib.gui.button.ButtonGeneric;
 import fi.dy.masa.malilib.gui.button.IButtonActionHandler;
-import fi.dy.masa.malilib.gui.interfaces.IConfigGui;
 import fi.dy.masa.malilib.gui.interfaces.IGuiIcon;
 import fi.dy.masa.malilib.gui.widgets.WidgetConfigOption;
 import fi.dy.masa.malilib.gui.widgets.WidgetListConfigOptions;
@@ -30,7 +29,6 @@ import java.util.Objects;
 // I hate *all* of this.
 public class ConfigListScreen extends GuiConfigsBase {
 	protected final ConfigList<?> config;
-	protected final IConfigGui configGui;
 	protected int dialogWidth;
 	protected int dialogHeight;
 	protected int dialogLeft;
@@ -38,11 +36,10 @@ public class ConfigListScreen extends GuiConfigsBase {
 
 	private final Screen customParent;
 
-	public ConfigListScreen(ConfigList<?> config, IConfigGui configGui, Screen parent) {
+	public ConfigListScreen(ConfigList<?> config, Screen parent) {
 		super(0, 0, "", parent, "");
 
 		this.config = config;
-		this.configGui = configGui;
 		this.title = config.getName();
 		this.customParent = parent;
 	}

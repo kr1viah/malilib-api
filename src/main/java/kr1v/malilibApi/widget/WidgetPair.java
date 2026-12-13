@@ -192,7 +192,14 @@ public class WidgetPair extends WidgetContainer {
 			field.setMaxLength(this.maxTextfieldTextLength);
 			field.setValue(config.getStringValue());
 
-			ConfigOptionChangeListenerTextField listenerChange = new ConfigOptionChangeListenerTextField(config, field, resetButton);
+			ConfigOptionChangeListenerTextField listenerChange = new ConfigOptionChangeListenerTextField(config, field, resetButton) {
+				@Override
+				public boolean onTextChange(GuiTextFieldGeneric textField) {
+					boolean r = super.onTextChange(textField);
+					config.setValueFromString(textField.getValue());
+					return r;
+				}
+			};
 			ConfigOptionListenerResetConfig listenerReset = new ConfigOptionListenerResetConfig(config, new ConfigOptionListenerResetConfig.ConfigResetterTextField(config, field), resetButton, null);
 			multipleListenerReset.add(listenerReset);
 
