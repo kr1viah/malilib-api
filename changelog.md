@@ -2,8 +2,8 @@
 
 ### Users
 
-Update to 26.4
+Fix issue where config lists with pairs wouldn't work properly
 
 ### Mod developers
 
-You now no longer need the fallen breath maven declaration
+Make ConfigList implement Iterable, make button display name work
